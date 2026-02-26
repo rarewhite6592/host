@@ -1,0 +1,464 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Достопримечательности Японии | 和・WA</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', 'Helvetica Neue', system-ui, sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #1a1f2e 0%, #2a1e2e 100%);
+            color: #f0e9e1;
+            line-height: 1.6;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        .sakura-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
+            overflow: hidden;
+        }
+
+        .petal {
+            position: absolute;
+            background: rgba(255, 200, 220, 0.4);
+            border-radius: 150% 0 150% 0;
+            animation: fall linear infinite;
+        }
+
+        @keyframes fall {
+            0% { transform: translateY(-10vh) rotate(45deg); opacity: 1; }
+            100% { transform: translateY(110vh) rotate(225deg); opacity: 0.2; }
+        }
+
+        .container {
+            max-width: 1300px;
+            margin: 0 auto;
+            padding: 20px 40px;
+            position: relative;
+            z-index: 2;
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 30px;
+            border-bottom: 1px solid rgba(230, 200, 180, 0.2);
+            backdrop-filter: blur(5px);
+            background: rgba(20, 15, 25, 0.3);
+            border-radius: 50px;
+            margin-bottom: 40px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+        }
+
+        .logo {
+    font-size: 1.8rem !important;
+    font-weight: 700 !important;
+    letter-spacing: 3px !important;
+    color: #ffd0c0 !important; /* Простой цвет на всякий случай */
+    background: linear-gradient(45deg, #ffb7c5, #d4a5b0);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    text-shadow: 0 0 10px rgba(255, 180, 200, 0.5);
+    display: block !important;
+    visibility: visible !important;
+    opacity: 1 !important;
+}
+        .nav-links {
+            display: flex;
+            gap: 30px;
+        }
+
+        .nav-links a {
+            color: #f0d5cc;
+            text-decoration: none;
+            font-weight: 500;
+            padding: 8px 15px;
+            border-radius: 30px;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .nav-links a::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: rgba(255, 200, 200, 0.2);
+            transition: left 0.4s;
+            z-index: -1;
+            border-radius: 30px;
+        }
+
+        .nav-links a:hover::before {
+            left: 0;
+        }
+
+        .nav-links a:hover {
+            color: #ffe4d9;
+            text-shadow: 0 0 8px #ffa5a5;
+        }
+
+        .nav-links a.active {
+            background: rgba(255, 180, 180, 0.2);
+            color: #ffd0c0;
+            border: 1px solid #ffb2a5;
+        }
+
+        .btn {
+            display: inline-block;
+            background: transparent;
+            color: #ffc7b5;
+            border: 2px solid #ffb2a5;
+            padding: 10px 25px;
+            border-radius: 40px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s;
+            cursor: pointer;
+            box-shadow: 0 0 15px rgba(255, 150, 150, 0.2);
+            backdrop-filter: blur(5px);
+        }
+
+        .btn:hover {
+            background: #ffb2a5;
+            color: #1a1215;
+            box-shadow: 0 0 30px #ff9999;
+            border-color: #ffb2a5;
+        }
+
+        .page-title {
+            font-size: 3.5rem;
+            font-weight: 300;
+            letter-spacing: 8px;
+            text-align: center;
+            margin: 30px 0 20px;
+            animation: glow 3s ease-in-out infinite alternate;
+            color: #f0e9e1;
+            text-shadow: 0 0 10px #ff9a9e;
+        }
+
+        @keyframes glow {
+            from { text-shadow: 0 0 5px #ff9a9e, 0 0 10px #ff9a9e; }
+            to { text-shadow: 0 0 15px #fad0c4, 0 0 30px #fad0c4; }
+        }
+
+        .subtitle {
+            text-align: center;
+            font-size: 1.3rem;
+            color: #c9b6b0;
+            margin-bottom: 50px;
+        }
+
+        .card-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+            margin: 50px 0;
+        }
+
+        .card {
+            background: rgba(30, 20, 25, 0.6);
+            backdrop-filter: blur(8px);
+            border-radius: 25px;
+            padding: 25px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+            border: 1px solid rgba(255, 210, 190, 0.15);
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            opacity: 0;
+            transform: translateY(30px);
+            animation: slideUp 0.6s forwards;
+            animation-delay: calc(0.1s * var(--i));
+        }
+
+        .card:hover {
+            transform: translateY(-15px) scale(1.02);
+            border-color: rgba(255, 170, 150, 0.5);
+            box-shadow: 0 20px 40px rgba(255, 140, 140, 0.3);
+            background: rgba(45, 30, 40, 0.8);
+        }
+
+        @keyframes slideUp {
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .card-img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            border-radius: 18px;
+            margin-bottom: 20px;
+            border: 3px solid rgba(255, 220, 200, 0.3);
+            transition: transform 0.5s;
+        }
+
+        .card:hover .card-img {
+            transform: scale(0.98);
+            border-color: #ffaaa5;
+        }
+
+        /* Исправление отображения текста */
+        .card h3 {
+            display: block !important;
+            visibility: visible !important;
+            opacity: 1 !important;
+            font-size: 1.8rem !important;
+            line-height: 1.3 !important;
+            margin-bottom: 10px !important;
+            color: #ffd0c0 !important;
+            background: none !important;
+            -webkit-text-fill-color: #ffd0c0 !important;
+        }
+
+        .card p {
+            color: #d4c2bc !important;
+            margin-bottom: 20px !important;
+            display: block !important;
+        }
+
+        .card .btn {
+            display: inline-block !important;
+            visibility: visible !important;
+            opacity: 1 !important;
+        }
+
+        footer {
+            text-align: center;
+            padding: 50px 0 30px;
+            border-top: 1px solid rgba(255, 200, 180, 0.2);
+            margin-top: 60px;
+            color: #b8a49c;
+        }
+
+        @media (max-width: 768px) {
+            .container { padding: 15px; }
+            nav { flex-direction: column; gap: 15px; }
+            .nav-links { flex-wrap: wrap; justify-content: center; }
+            .page-title { font-size: 2.5rem; letter-spacing: 4px; }
+        }
+    </style>
+</head>
+<body>
+    <div class="sakura-bg" id="sakura"></div>
+
+    <div class="container">
+        <nav>
+            <div class="logo">⛩️ 和・WA</div>
+            <div class="nav-links">
+                <a href="index.html">Главная</a>
+                <a href="places.html" class="active">Достопримечательности</a>
+                <a href="index.html#profiles">Профили</a>
+                <a href="index.html#contacts">Контакты</a>
+                <a href="index.html" class="btn" style="padding: 5px 20px;">Регистрация</a>
+            </div>
+        </nav>
+
+        <!-- Заголовок страницы -->
+        <h1 class="page-title">🗾 ДОСТОПРИМЕЧАТЕЛЬНОСТИ</h1>
+        <p class="subtitle">Исследуй самые красивые места Японии</p>
+        <!-- ПОИСК ПО ДОСТОПРИМЕЧАТЕЛЬНОСТЯМ -->
+<div style="max-width: 600px; margin: 0 auto 40px auto; position: relative;">
+    <input type="text" id="searchInput" placeholder="🔍 Найди место мечты... (Киото, Фудзи, Токио, сакура, Осака, Хоккайдо)" 
+           style="width: 100%; padding: 18px 25px; border-radius: 50px; 
+                  background: rgba(255, 220, 210, 0.1); 
+                  border: 2px solid #ffb2a5; 
+                  color: #ffeae0; 
+                  font-size: 1.1rem;
+                  outline: none;
+                  transition: all 0.3s;
+                  backdrop-filter: blur(5px);">
+    <div id="searchResults" style="position: absolute; top: 100%; left: 0; right: 0; 
+                                   background: rgba(30, 20, 25, 0.95); 
+                                   backdrop-filter: blur(10px);
+                                   border-radius: 20px; 
+                                   margin-top: 5px;
+                                   border: 1px solid #ffb2a5;
+                                   display: none;
+                                   max-height: 300px;
+                                   overflow-y: auto;
+                                   z-index: 1000;"></div>
+</div>
+
+        <!-- Карточки с достопримечательностями (ВСЕ 6 ШТУК) -->
+        <div class="card-grid">
+            <!-- Киото -->
+            <div class="card" style="--i:1;">
+                <img src="https://avatars.mds.yandex.net/i?id=91f951ab37f2c68c6b3817dbffb53cfb2e84af56-8257574-images-thumbs&n=13" alt="Киото" class="card-img">
+                <h3>Киото</h3>
+                <p>Древняя столица с тысячей храмов, садами камней и гейшами. Погружение в традиционную Японию.</p>
+                <a href="#" class="btn">Узнать больше</a>
+            </div>
+            
+            <!-- Фудзи -->
+            <div class="card" style="--i:2;">
+                <img src="https://img.freepik.com/premium-photo/fuji-mountain-winter-season_40415-151.jpg?semt=ais_hybrid&w=740&q=80" alt="Фудзи" class="card-img">
+                <h3>Гора Фудзи</h3>
+                <p>Символ Японии, священная гора и вдохновение для художников и поэтов на протяжении веков.</p>
+                <a href="#" class="btn">Узнать больше</a>
+            </div>
+            
+            <!-- Токио -->
+            <div class="card" style="--i:3;">
+                <img src="https://i.bigenc.ru/resizer/resize?sign=M4MOevn1P2wcyE27xfCbFQ&filename=vault/07f656460c3f1ff69c3a03ec375e22a4.webp&width=1280" alt="Токио" class="card-img">
+                <h3>Токио</h3>
+                <p>Гиперсовременный мегаполис, где будущее встречается с прошлым в ярком неоновом свете.</p>
+                <a href="#" class="btn">Узнать больше</a>
+            </div>
+            
+            <!-- Сакура -->
+            <div class="card" style="--i:4;">
+                <img src="https://img.freepik.com/premium-photo/pink-cherry-blossom-tree-against-sky_1048944-1068550.jpg?semt=ais_hybrid" alt="Сакура" class="card-img">
+                <h3>Сакура</h3>
+                <p>Сезон цветения сакуры — время философских размышлений о красоте и быстротечности жизни.</p>
+                <a href="#" class="btn">Узнать больше</a>
+            </div>
+            
+            <!-- ОСАКА (НОВАЯ) -->
+            <div class="card" style="--i:5;">
+                <img src="https://cdn.getyourguide.com/img/tour/5e731d35e72fa.jpeg/155.jpg" alt="Осака" class="card-img">
+                <h3>Осака</h3>
+                <p>Город еды и развлечений. Замок Осака и район Дотонбори с неоновыми вывесками и уличной едой.</p>
+                <a href="#" class="btn">Узнать больше</a>
+            </div>
+            
+            <!-- ХОККАЙДО (НОВАЯ) -->
+            <div class="card" style="--i:6;">
+                <img src="https://avatars.mds.yandex.net/i?id=b2e922856c813cf6ea08f0f5cd9585a8bfa5ac12-4893015-images-thumbs&n=13" alt="Хоккайдо" class="card-img">
+                <h3>Хоккайдо</h3>
+                <p>Снежные фестивали, горячие источники и лучшие горнолыжные курорты Японии. Рай для любителей зимы.</p>
+                <a href="#" class="btn">Узнать больше</a>
+            </div>
+        </div>
+
+        <footer>
+            <p>© 2025 和・WA — Путешествие в сердце Японии. Все права защищены.</p>
+        </footer>
+    </div>
+
+    <script>
+        function createSakura() {
+            const sakuraContainer = document.getElementById('sakura');
+            const petalCount = 30;
+            for (let i = 0; i < petalCount; i++) {
+                const petal = document.createElement('div');
+                petal.classList.add('petal');
+                const size = Math.random() * 20 + 10;
+                petal.style.width = size + 'px';
+                petal.style.height = size * 1.2 + 'px';
+                petal.style.left = Math.random() * 100 + '%';
+                petal.style.animationDuration = Math.random() * 8 + 5 + 's';
+                petal.style.animationDelay = Math.random() * -10 + 's';
+                petal.style.opacity = Math.random() * 0.4 + 0.2;
+                petal.style.background = `rgba(255, ${180 + Math.random()*50}, ${180 + Math.random()*50}, ${0.3 + Math.random()*0.3})`;
+                sakuraContainer.appendChild(petal);
+            }
+        }
+        createSakura();
+    </script>
+
+        <!-- СКРИПТ ПОИСКА -->
+    <script>
+        // Поиск по достопримечательностям
+        document.addEventListener('DOMContentLoaded', function() {
+            const searchInput = document.getElementById('searchInput');
+            const searchResults = document.getElementById('searchResults');
+            const cards = document.querySelectorAll('.card');
+            
+            // Функция для показа всех карточек
+            function showAllCards() {
+                cards.forEach(card => {
+                    card.style.display = 'block';
+                });
+                searchResults.style.display = 'none';
+            }
+            
+            // Поиск при вводе текста
+            searchInput.addEventListener('input', function(e) {
+                const searchText = e.target.value.toLowerCase().trim();
+                
+                // Если поле пустое - показываем все карточки
+                if (searchText === '') {
+                    showAllCards();
+                    return;
+                }
+                
+                // Массив для результатов поиска
+                const results = [];
+                let visibleCount = 0;
+                
+                // Ищем по карточкам
+                cards.forEach(card => {
+                    const title = card.querySelector('h3').textContent.toLowerCase();
+                    const description = card.querySelector('p').textContent.toLowerCase();
+                    
+                    if (title.includes(searchText) || description.includes(searchText)) {
+                        card.style.display = 'block';
+                        visibleCount++;
+                        
+                        // Добавляем в результаты для выпадающего списка
+                        if (!results.some(r => r.title === card.querySelector('h3').textContent)) {
+                            results.push({
+                                title: card.querySelector('h3').textContent,
+                                desc: card.querySelector('p').textContent.substring(0, 50) + '...'
+                            });
+                        }
+                    } else {
+                        card.style.display = 'none';
+                    }
+                });
+                
+                // Показываем выпадающий список с результатами
+                if (results.length > 0) {
+                    let resultsHTML = '<div style="padding: 10px;">';
+                    results.forEach(result => {
+                        resultsHTML += `
+                            <div onclick="document.getElementById('searchInput').value = '${result.title}'; document.getElementById('searchInput').dispatchEvent(new Event('input'));" 
+                                 style="padding: 12px 15px; border-bottom: 1px solid #ffb2a5; cursor: pointer; transition: 0.2s;">
+                                <div style="color: #ffd0c0; font-weight: bold;">${result.title}</div>
+                                <div style="color: #b8a49c; font-size: 0.9rem;">${result.desc}</div>
+                            </div>
+                        `;
+                    });
+                    resultsHTML += '</div>';
+                    searchResults.innerHTML = resultsHTML;
+                    searchResults.style.display = 'block';
+                } else {
+                    searchResults.innerHTML = '<div style="padding: 20px; text-align: center; color: #ffb2a5;">🌸 Ничего не найдено</div>';
+                    searchResults.style.display = 'block';
+                }
+            });
+            
+            // Закрывать результаты при клике вне поля
+            document.addEventListener('click', function(e) {
+                if (!searchInput.contains(e.target) && !searchResults.contains(e.target)) {
+                    searchResults.style.display = 'none';
+                }
+            });
+            
+            // Показывать результаты при фокусе на поле
+            searchInput.addEventListener('focus', function() {
+                if (this.value.trim() !== '') {
+                    searchResults.style.display = 'block';
+                }
+            });
+        });
+    </script>
+</body>
+</html>
